@@ -1,371 +1,282 @@
-# [E01a] The Style Warrior - Todo List App
+# E07 — The Surface Realm: Deploy Todo App
 
+**Nama:** Dhanishara Zaschya Putri
 
-| Nama               | NRP        | Kelas  |
-| ------------------ | ---------- | ------ |
-| Dhanishara Zaschya | 5025251235 | PWEB A |
+**NRP:** 5025251235
 
-## Deskripsi
+**Mata Kuliah:** Pemrograman Web A
 
-Tugas ini merupakan implementasi tampilan **Todo List Webpage** menggunakan HTML dan CSS. Halaman dibuat sebagai antarmuka statis untuk menampilkan daftar tugas, melihat detail tugas, serta menyediakan form untuk membuat Todo baru.
+**Tugas:** E07 — The Surface Realm
 
-Pengembangan dilakukan dengan HTML semantic dan CSS eksternal. Layout menggunakan **CSS Grid** agar dua panel dapat ditampilkan berdampingan pada layar desktop dan berubah menjadi satu kolom pada layar yang lebih kecil.
-
----
-
-## 1. Semantic HTML
-
-Struktur halaman menggunakan beberapa elemen semantic HTML5 agar setiap bagian halaman memiliki fungsi yang jelas. Elemen yang digunakan antara lain `<header>`, `<main>`, `<section>`, `<aside>`, dan `<footer>`.
-
-### Header
-
-Bagian `<header>` digunakan untuk menampilkan identitas utama halaman berupa judul dan deskripsi singkat.
-
-```html
-<header>
-    <h1>Todo List</h1>
-    <p>Manage your tasks easily</p>
-</header>
-```
-
-Dengan demikian, pengguna dapat langsung mengetahui fungsi halaman ketika membukanya.
-
-### Main
-
-Elemen `<main>` digunakan sebagai wadah untuk konten utama Todo List. Di dalamnya terdapat dua bagian utama, yaitu panel daftar Todo dan panel detail Todo.
-
-```html
-<main>
-
-    <section class="todo-panel">
-        ...
-    </section>
-
-    <aside class="detail-panel">
-        ...
-    </aside>
-
-</main>
-```
-
-`<section>` digunakan untuk bagian daftar tugas, sedangkan `<aside>` digunakan untuk bagian detail atau editor Todo.
-
-### Footer
-
-Bagian `<footer>` digunakan untuk menampilkan informasi pada bagian paling bawah halaman.
-
-```html
-<footer>
-    <p>&copy; 2026 Todo List. All rights reserved.</p>
-</footer>
-```
+**URL Aplikasi (HTTPS):** `[ISI: https://subdomain-kamu.infinityfreeapp.com]`
 
 ---
 
-## 2. Layout Dua Panel
+## 1. Deskripsi Proyek
 
-Konten utama dibagi menjadi dua panel menggunakan **CSS Grid**.
+The Surface Realm merupakan pengembangan lanjutan dari Todo App pada praktikum E06 — The Endpoint of Portals. Pada E06, aplikasi hanya berjalan di server lokal (Laragon). Pada praktikum E07, aplikasi dipublikasikan ke internet sehingga dapat diakses oleh siapa saja melalui URL publik dengan protokol HTTPS.
 
-* **Panel kiri** berisi daftar Todo yang tersedia.
-* **Panel kanan** berisi detail dan editor Todo yang dipilih.
+Aplikasi yang di-deploy terdiri dari tiga bagian: frontend (HTML, CSS, JavaScript), REST API (PHP + PDO) pada `api/todos.php`, dan database MySQL. Aplikasi di-deploy ke shared hosting gratis InfinityFree.
 
-Struktur HTML kedua panel tersebut adalah:
+Selain deploy, seluruh kredensial (koneksi database dan API Key) dipindahkan dari kode ke file `.env` yang tidak di-commit ke repository. Repository hanya menyertakan `.env.example` sebagai contoh konfigurasi.
 
-```html
-<main>
+Fitur Personal Todo, Shared Todo, upload gambar, Dark Mode, REST API, dan Progressive Web App dari praktikum sebelumnya tetap dipertahankan.
 
-    <section class="todo-panel">
-        <div class="panel-header">
-            <h2>My Todos</h2>
-            <button type="button">+ New Todo</button>
-        </div>
+## 2. Tujuan Praktikum
 
-        <ul class="todo-list">
-            ...
-        </ul>
-    </section>
+Tujuan pengerjaan tugas ini adalah:
 
-    <aside class="detail-panel">
-        <div class="panel-header">
-            <h2>Todo Detail</h2>
-        </div>
+1. Men-deploy Todo App (frontend, REST API, dan MySQL) ke shared hosting.
+2. Memindahkan seluruh kredensial ke file `.env` yang tidak di-commit, dan meng-commit `.env.example` sebagai gantinya.
+3. Mengekspor database lokal dan mengimpornya ke server.
+4. Membuat aplikasi dapat diakses dari URL publik melalui HTTPS.
+5. Menggunakan subdomain gratis dari penyedia hosting.
 
-        <form class="todo-editor">
-            ...
-        </form>
-    </aside>
+## 3. Hasil Deployment
 
-</main>
-```
+| Aspek | Keterangan |
+|---|---|
+| Penyedia hosting | InfinityFree (shared hosting gratis) |
+| URL publik | `[ISI: https://subdomain-kamu.infinityfreeapp.com]` |
+| Protokol | HTTPS (SSL gratis dari panel InfinityFree) |
+| Database | MySQL pada server InfinityFree, diimpor dari `data.sql` |
+| Konfigurasi | File `.env` di server (tidak di-commit) |
+| Subdomain | Subdomain gratis dari InfinityFree |
 
-Pengaturan layout dilakukan melalui properti `display: grid`.
+## 4. Teknologi yang Digunakan
 
-```css
-main {
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: 24px;
-}
-```
+| Teknologi | Penggunaan |
+|---|---|
+| HTML5, CSS3, JavaScript | Antarmuka aplikasi dan pemanggilan REST API menggunakan `fetch`. |
+| PHP | REST API, validasi data, autentikasi API Key, dan pembaca file `.env`. |
+| MySQL dan PDO | Penyimpanan data Todo dan koneksi database dengan prepared statements. |
+| Web App Manifest dan Service Worker | Fitur Progressive Web App. |
+| Laragon | Lingkungan pengembangan lokal. |
+| InfinityFree | Hosting untuk deployment (PHP, MySQL, File Manager, FTP, SSL gratis). |
+| phpMyAdmin | Export database lokal dan import database di server. |
+| Postman / Chrome DevTools | Pengujian API, Service Worker, dan HTTPS. |
 
-`grid-template-columns` membuat panel terbagi menjadi dua kolom. Panel kanan dibuat sedikit lebih lebar karena menggunakan `1.5fr`, sedangkan panel kiri menggunakan `1fr`.
-
-Secara sederhana, pembagian layoutnya adalah:
+## 5. Struktur Folder
 
 ```text
-┌───────────────────┬────────────────────────────┐
-│                   │                            │
-│    My Todos       │       Todo Detail          │
-│                   │                            │
-│    Panel Kiri     │       Panel Kanan          │
-│                   │                            │
-└───────────────────┴────────────────────────────┘
+E07/
+├── api/
+│   └── todos.php
+├── icons/
+│   ├── icon-192.png
+│   └── icon-512.png
+├── uploads/
+├── .env.example
+├── .gitignore
+├── .htaccess
+├── README.md
+├── config.php
+├── content.php
+├── data.sql
+├── env.php
+├── functions.php
+├── index.php
+├── menubar.php
+├── script.js
+├── style.css
+├── manifest.json
+├── service-worker.js
+└── offline.html
 ```
 
----
+File `.env` dan `.env.server` sengaja **tidak** disertakan di repository.
 
-## 3. Form Todo
+### Keterangan File
 
-Panel kanan menyediakan form untuk melihat dan mengedit informasi Todo. Form terdiri dari beberapa input yang berhubungan dengan sebuah tugas.
+| File/Folder | Fungsi |
+|---|---|
+| `.env.example` | Contoh konfigurasi (nama variabel tanpa nilai rahasia). Di-commit ke repository. |
+| `.env` | Konfigurasi asli (host, nama database, user, password, API Key). **Tidak di-commit.** |
+| `.gitignore` | Mengecualikan `.env` dari Git. |
+| `.htaccess` | Memblokir akses web ke file `.env` dan mengalihkan HTTP ke HTTPS. |
+| `env.php` | Fungsi `loadEnv()` dan `env()` untuk membaca file `.env`. |
+| `config.php` | Koneksi database (PDO), session, dan konstanta `API_KEY`, seluruhnya membaca nilai dari `.env`. |
+| `api/todos.php` | Endpoint REST API (CRUD, validasi, autentikasi API Key). |
+| `index.php`, `menubar.php`, `content.php` | Halaman utama, navigasi, dan kerangka daftar serta detail Todo. |
+| `script.js` | Pemanggilan REST API dengan `fetch`, tampilan, Dark Mode, Service Worker, dan tombol Install. |
+| `service-worker.js` | Precaching, strategi cache, offline fallback, dan pengecualian request API. |
+| `data.sql` | Hasil export database `todo_e04` (struktur dan data) untuk diimpor di server. |
+| `uploads/` | Menyimpan gambar yang diunggah pengguna. |
+| `manifest.json`, `offline.html`, `icons/`, `style.css` | Aset PWA dan tampilan. |
+| `functions.php` | Handler form dari E05 (tidak lagi dipakai antarmuka sejak E06). |
 
-### Judul Todo
+## 6. Konfigurasi Environment (.env)
 
-Input teks digunakan untuk menampilkan judul tugas.
-
-```html
-<div class="form-group">
-    <label for="title">Title</label>
-    <input
-        type="text"
-        id="title"
-        name="title"
-        value="Learn HTML"
-    >
-</div>
-```
-
-### Deskripsi
-
-Deskripsi tugas menggunakan `<textarea>` agar dapat menampung teks yang lebih panjang.
-
-```html
-<div class="form-group">
-    <label for="description">Description</label>
-    <textarea
-        id="description"
-        name="description"
-        rows="6"
-    >Practice semantic HTML elements</textarea>
-</div>
-```
-
-### Status
-
-Status Todo dibuat menggunakan `<select>` sehingga pengguna dapat memilih salah satu status yang tersedia.
-
-```html
-<div class="form-group">
-    <label for="status">Status</label>
-    <select id="status" name="status">
-        <option value="todo">To Do</option>
-        <option value="progress">In Progress</option>
-        <option value="done">Done</option>
-    </select>
-</div>
-```
-
-### Tombol Aksi
-
-Form juga memiliki tombol untuk menghapus Todo dan menyimpan perubahan.
-
-```html
-<div class="form-actions">
-    <button type="button">Delete</button>
-    <button type="submit">Save Changes</button>
-</div>
-```
-
-Selain editor pada panel kanan, terdapat form terpisah untuk membuat Todo baru.
-
-```html
-<section class="new-todo">
-    <h2>Create New Todo</h2>
-
-    <form>
-        ...
-        <button type="submit">Create Todo</button>
-    </form>
-</section>
-```
-
-Form tersebut dibuat sebagai komponen terpisah sesuai dengan kriteria tugas.
-
----
-
-## 4. Static Todo List
-
-Daftar Todo pada halaman menggunakan data dummy atau data statis. Data tidak berasal dari database maupun JavaScript.
-
-Contoh salah satu Todo:
-
-```html
-<li class="todo-item active">
-    <input type="checkbox" id="todo1">
-
-    <label for="todo1">
-        <strong>Learn HTML</strong>
-        <span>Practice semantic HTML elements</span>
-    </label>
-</li>
-```
-
-Beberapa Todo yang digunakan pada halaman antara lain:
-
-1. Learn HTML
-2. Learn CSS
-3. Finish assignment
-4. Read documentation
-
-Setiap item Todo memiliki checkbox, judul, dan deskripsi singkat.
-
-Class `active` digunakan untuk memberikan tampilan berbeda pada Todo yang sedang dipilih.
-
-```css
-.todo-item.active {
-    border-color: #222;
-    background-color: #f2f2f2;
-}
-```
-
----
-
-## 5. Styling dan Layout
-
-Selain mengatur layout utama, CSS digunakan untuk memberikan tampilan pada komponen halaman seperti panel, tombol, input, dan daftar Todo.
-
-Panel dibuat menggunakan background putih, border radius, padding, dan shadow.
-
-```css
-.todo-panel,
-.detail-panel {
-    background-color: white;
-    border-radius: 12px;
-    padding: 24px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-```
-
-Form juga menggunakan Flexbox untuk menyusun elemen input secara vertikal.
-
-```css
-.todo-editor {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-```
-
-Sementara itu, bagian header panel menggunakan Flexbox agar judul dan tombol dapat ditempatkan pada sisi yang berbeda.
-
-```css
-.panel-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-```
-
----
-
-## 6. Responsive Design
-
-Tampilan dibuat responsive menggunakan **media query**. Ketika lebar layar berada di bawah atau sama dengan `768px`, layout dua kolom akan berubah menjadi satu kolom.
-
-```css
-@media (max-width: 768px) {
-
-    main {
-        grid-template-columns: 1fr;
-    }
-
-}
-```
-
-Pada desktop, tampilannya menjadi:
+Seluruh kredensial dipindahkan dari kode ke file `.env`. Isi `.env.example` yang di-commit:
 
 ```text
-┌──────────────┬───────────────────┐
-│  My Todos    │   Todo Detail     │
-│              │                   │
-└──────────────┴───────────────────┘
+DB_HOST=localhost
+DB_NAME=todo_e04
+DB_USER=root
+DB_PASS=
+API_KEY=isi_dengan_key_rahasia
 ```
 
-Sedangkan pada perangkat mobile, kedua panel disusun secara vertikal:
+Pada server, `.env` diisi dengan data dari panel MySQL Databases InfinityFree. Host database bukan `localhost`, melainkan hostname khusus dari panel, dan nama database serta username memiliki prefix dari hosting.
 
-```text
-┌──────────────────────┐
-│      My Todos        │
-└──────────────────────┘
-          ↓
-┌──────────────────────┐
-│     Todo Detail      │
-└──────────────────────┘
+`env.php` membaca file `.env` dan menyimpannya pada `$_ENV`:
+
+```php
+function loadEnv(string $path = __DIR__ . '/.env'): void { ... }
+function env(string $key, ?string $default = null): ?string { ... }
 ```
 
-Ukuran padding dan margin juga disesuaikan agar konten menyesuaikandigunakan pada layar yang lebih kecil.
+`config.php` kemudian memakai nilai tersebut:
 
-```css
-@media (max-width: 768px) {
+```php
+require_once __DIR__ . '/env.php';
+loadEnv();
 
-    header {
-        padding: 20px;
-    }
+$host     = env('DB_HOST', '127.0.0.1');
+$dbname   = env('DB_NAME');
+$username = env('DB_USER');
+$password = env('DB_PASS', '');
 
-    main {
-        grid-template-columns: 1fr;
-        padding: 0 16px;
-    }
-
-    .form-actions {
-        flex-direction: column;
-    }
-
-    .form-actions button {
-        width: 100%;
-    }
-
-}
+define('API_KEY', env('API_KEY'));
 ```
 
-Dengan responsive design tersebut, halaman tetap dapat digunakan baik pada desktop maupun perangkat mobile.
+Karena `script.js` membaca API Key dari `window.TODO_APP` yang disiapkan oleh `index.php`, penggantian `API_KEY` pada `.env` server otomatis berlaku juga di frontend tanpa mengubah `script.js`.
 
----
+## 7. Langkah Deployment
 
-## 7. External CSS
+### 7.1. Menyiapkan Kode
 
-CSS dibuat pada file terpisah bernama `style.css`. File HTML hanya digunakan untuk menyusun struktur halaman, sedangkan tampilan halaman diatur oleh file CSS.
+1. Membuat `env.php`, `.env`, `.env.example`, `.gitignore`, dan `.htaccess`.
+2. Mengubah `config.php` agar membaca nilai dari `.env`.
+3. Memperbaiki `script.js`: event tombol hapus diubah dari `submit` menjadi `click`, dan form edit memakai event `submit` dengan parameter `event`.
+4. Menaikkan nama cache Service Worker (misalnya `todo-app-v2` menjadi `todo-app-v3`) agar browser memuat `script.js` terbaru.
+5. Menguji seluruh fitur di Laragon sebelum deploy.
 
-Hubungan antara kedua file dibuat menggunakan `<link>` pada bagian `<head>`.
+### 7.2. Mengekspor Database
 
-```html
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Todo List</title>
+1. Membuka phpMyAdmin Laragon (`http://localhost/phpmyadmin`, user `root`, password kosong).
+2. Memilih database `todo_e04`, tab **Export**, metode **Quick**, format **SQL**.
+3. Menyimpan hasilnya sebagai `data.sql`, lalu menghapus baris `CREATE DATABASE` dan `USE` agar dapat diimpor ke database hosting.
 
-    <link rel="stylesheet" href="style.css">
-</head>
+### 7.3. Menyiapkan Hosting
+
+1. Mendaftar di InfinityFree dan membuat akun hosting dengan subdomain gratis.
+2. Membuat database MySQL pada menu **MySQL Databases**, lalu mencatat hostname, nama database, username, dan password.
+3. Membuka phpMyAdmin hosting, tab **Import**, lalu mengimpor `data.sql`.
+
+### 7.4. Mengunggah Aplikasi
+
+1. Membuat file zip berisi isi project (tanpa `.git`, `.env`, `.env.server`, dan file `.sql`).
+2. Membuka **File Manager**, masuk ke folder `htdocs`, mengunggah zip, lalu mengekstraknya langsung di `htdocs`.
+3. Membuat file `.env` di `htdocs` berisi kredensial dari panel hosting.
+4. Memastikan folder `uploads/` tersedia.
+
+### 7.5. Mengaktifkan HTTPS
+
+1. Meminta sertifikat SSL gratis pada menu **Free SSL Certificates** di panel InfinityFree.
+2. Setelah sertifikat aktif, mengaktifkan redirect HTTP ke HTTPS di `.htaccess`:
+
+```apache
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 ```
 
----
+3. Memblokir akses web ke file `.env`:
 
-## 7. Dokumentasi
+```apache
+<FilesMatch "^\.env">
+  Require all denied
+</FilesMatch>
+```
 
-<img width="1917" height="1078" alt="Screenshot 2026-09-14 194044" src="https://github.com/user-attachments/assets/46edf94b-c118-4b14-953e-7eabc2536a60" />
+## 8. Pengujian
 
-<img width="758" height="661" alt="Screenshot 2026-09-14 194112" src="https://github.com/user-attachments/assets/ed94a62d-e69e-453c-9ede-c03ab60ab08a" />
+Pengujian dilakukan pada URL publik melalui HTTPS menggunakan Google Chrome DevTools dan Postman.
 
-<img width="722" height="978" alt="Screenshot 2026-09-14 194129" src="https://github.com/user-attachments/assets/78de9cf2-cfd2-4493-b847-82659ceca6ec" />
+### 8.1. Aplikasi Dapat Diakses Lewat HTTPS
 
-<img width="1917" height="975" alt="Screenshot 2026-09-14 194058" src="https://github.com/user-attachments/assets/74e80f11-02ac-40ea-9a37-64dc908262be" />
+**Hasil yang diharapkan:** Halaman Todo terbuka pada URL publik dengan ikon gembok.
 
+**Bukti Pengujian:**
+
+`[Masukkan screenshot halaman aplikasi beserta URL https:// dan ikon gembok]`
+
+### 8.2. CRUD Todo di Server
+
+**Hasil yang diharapkan:** Todo dapat dibuat (termasuk dengan gambar), diubah, dan dihapus tanpa reload halaman.
+
+**Bukti Pengujian:**
+
+`[Masukkan screenshot membuat Todo]`
+
+`[Masukkan screenshot mengubah Todo]`
+
+`[Masukkan screenshot menghapus Todo]`
+
+### 8.3. REST API di Server
+
+**Hasil yang diharapkan:** Request ke `https://[domain]/api/todos.php?scope=shared` dengan header `X-API-Key` yang benar mengembalikan `200 OK`. Tanpa header mengembalikan `401`, dan dengan key yang salah mengembalikan `403`.
+
+**Bukti Pengujian:**
+
+`[Masukkan screenshot Postman GET dengan API Key yang benar (200)]`
+
+`[Masukkan screenshot Postman tanpa API Key (401)]`
+
+`[Masukkan screenshot Postman dengan API Key salah (403)]`
+
+### 8.4. Database di Server
+
+**Hasil yang diharapkan:** Tabel `todos` dan data hasil import tersedia di phpMyAdmin hosting.
+
+**Bukti Pengujian:**
+
+`[Masukkan screenshot phpMyAdmin hosting yang menampilkan tabel todos]`
+
+### 8.5. File `.env` Tidak Dapat Diakses
+
+**Hasil yang diharapkan:** Membuka `https://[domain]/.env` di browser menghasilkan `403 Forbidden`, bukan isi file.
+
+**Bukti Pengujian:**
+
+`[Masukkan screenshot hasil akses /.env]`
+
+### 8.6. Service Worker
+
+**Hasil yang diharapkan:** Service Worker terdaftar pada `DevTools → Application → Service Workers` dan cache dengan nama terbaru tersedia pada Cache Storage.
+
+**Bukti Pengujian:**
+
+`[Masukkan screenshot Service Worker dan Cache Storage]`
+
+### 8.7. Repository Tidak Memuat Kredensial
+
+**Hasil yang diharapkan:** Repository hanya memuat `.env.example`; file `.env` tidak ada.
+
+**Bukti Pengujian:**
+
+`[Masukkan screenshot daftar file repository atau hasil git status]`
+
+## 9. Kendala dan Solusi
+
+| Kendala | Penyebab | Solusi |
+|---|---|---|
+| Tombol edit dan hapus todo tidak bekerja | Event di `script.js` salah (hapus memakai `submit`, edit memakai `click` tanpa parameter `event`) | Hapus diganti `click` dengan `preventDefault()`, form edit diganti `submit` dengan parameter `event` |
+| "Extract path must be within an htdocs folder" | File zip belum berada di dalam folder `htdocs` | Zip dipindahkan ke `htdocs`, lalu diekstrak dari sana |
+| "Konfigurasi .env tidak ditemukan" | File `.env` belum ada di folder yang sama dengan `env.php` | `.env.server` diunggah ke `htdocs` dan diganti namanya menjadi `.env` |
+| "Database connection failed." | `[ISI: penyebab sebenarnya, misalnya password, nama database, atau username tidak cocok dengan panel]` | `[ISI: solusi yang berhasil]` |
+
+## 10. Catatan Implementasi
+
+- `.env` dan `.env.server` masuk `.gitignore` dan tidak boleh di-commit. Repository hanya memuat `.env.example`.
+- Pada hosting gratis, host database berbeda dari lokal (`localhost` atau `127.0.0.1`), dan nama database serta username memiliki prefix dari penyedia hosting.
+- InfinityFree tidak menyediakan akses SSH, sehingga seluruh pengelolaan file dilakukan melalui File Manager atau FTP.
+- Service Worker hanya berjalan pada HTTPS, sehingga SSL wajib aktif agar fitur PWA berfungsi di server.
+- **Keterbatasan:** API Key tetap dikirim ke browser melalui `window.TODO_APP` sehingga dapat dilihat oleh pengunjung halaman. Pemindahan ke `.env` mencegah key tersimpan di repository, tetapi tidak menyembunyikannya dari klien. Untuk aplikasi sesungguhnya sebaiknya digunakan login dengan token per pengguna.
+
+## 11. Kesimpulan
+
+E07 — The Surface Realm memindahkan Todo App dari lingkungan lokal ke server publik. Aplikasi (frontend, REST API, dan MySQL) di-deploy ke InfinityFree dan dapat diakses lewat HTTPS pada `[ISI: URL publik]`.
+
+Kredensial database dan API Key dipindahkan ke file `.env` yang tidak di-commit, dengan `.env.example` sebagai contoh konfigurasi di repository. Database lokal diekspor dan diimpor ke server, dan akses web ke `.env` diblokir menggunakan `.htaccess`. Dengan demikian aplikasi dapat digunakan secara publik tanpa membuka kredensial di dalam kode.
