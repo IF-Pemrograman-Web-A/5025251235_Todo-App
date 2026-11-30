@@ -1,0 +1,9 @@
+# Blokir akses ke file konfigurasi lewat browser
+<FilesMatch "^\.env">
+  Require all denied
+</FilesMatch>
+
+# Aktifkan blok di bawah ini SETELAH SSL di InfinityFree aktif
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]

@@ -330,6 +330,38 @@ function initTodoApp() {
         }
     });
 
+    // FIX: tombol tidak punya event 'submit', gunakan 'click'.
+    // preventDefault() mencegah tombol memicu submit form edit
+    // kalau tombol ini berada di dalam <form id="edit-form">.
+    deleteButton.addEventListener('click', async event => {
+        event.preventDefault();
+
+        if (!selectedId || !confirm('Delete this Todo?')) {
+            return;
+        }
+
+        deleteButton.disabled = true;
+
+        try {
+            await apiRequest('DELETE', { id: selectedId });
+
+            todos = todos.filter(todo => todo.id !== selectedId);
+            selectTodo(todos.length > 0 ? todos[0].id : null);
+
+            showMessage('Todo berhasil dihapus.');
+        } catch (error) {
+            showMessage(errorText(error), 'error');
+
+            if (error.status === 404) {
+                loadTodos();
+            }
+        } finally {
+            deleteButton.disabled = false;
+        }
+    });
+
+    // FIX: gunakan 'submit' dan terima parameter event
+    // (sebelumnya 'click' tanpa parameter, sehingga event tidak terdefinisi).
     editForm.addEventListener('submit', async event => {
         event.preventDefault();
 
@@ -363,31 +395,6 @@ function initTodoApp() {
             }
         } finally {
             setBusy(editForm, false);
-        }
-    });
-
-    deleteButton.addEventListener('click', async () => {
-        if (!selectedId || !confirm('Delete this Todo?')) {
-            return;
-        }
-
-        deleteButton.disabled = true;
-
-        try {
-            await apiRequest('DELETE', { id: selectedId });
-
-            todos = todos.filter(todo => todo.id !== selectedId);
-            selectTodo(todos.length > 0 ? todos[0].id : null);
-
-            showMessage('Todo berhasil dihapus.');
-        } catch (error) {
-            showMessage(errorText(error), 'error');
-
-            if (error.status === 404) {
-                loadTodos();
-            }
-        } finally {
-            deleteButton.disabled = false;
         }
     });
 

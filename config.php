@@ -1,12 +1,15 @@
 <?php
 
-$host = '127.0.0.1';
-$dbname = 'todo_e04';
-$username = 'root';
-$password = '';
+require_once __DIR__ . '/env.php';
+loadEnv();
+
+$host     = env('DB_HOST', '127.0.0.1');
+$dbname   = env('DB_NAME');
+$username = env('DB_USER');
+$password = env('DB_PASS', '');
 
 // API Key untuk REST API (dikirim lewat header X-API-Key)
-define('API_KEY', 'e06-todo-9f3k2m7xq4v8w1ht');
+define('API_KEY', env('API_KEY'));
 
 try {
     $pdo = new PDO(
@@ -30,5 +33,3 @@ if (session_status() === PHP_SESSION_NONE) {
 if (!isset($_SESSION['owner_key'])) {
     $_SESSION['owner_key'] = bin2hex(random_bytes(16));
 }
-
-?>

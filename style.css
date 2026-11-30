@@ -1,8 +1,3 @@
-
-/* =========================
-   PINK AESTHETIC TODO APP
-========================= */
-
 :root {
     --background: #fff8f5;
     --surface: #ffffff;
@@ -103,7 +98,7 @@ header p {
 
 main {
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
     align-items: start;
     gap: 24px;
     max-width: 1200px;
