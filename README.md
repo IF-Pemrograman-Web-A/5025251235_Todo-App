@@ -8,7 +8,7 @@
 
 **Tugas:** E07 — The Surface Realm
 
-**URL Aplikasi (HTTPS):** `[ISI: https://subdomain-kamu.infinityfreeapp.com]`
+**URL Aplikasi (HTTPS):** https://mytodolist.infy.click
 
 ---
 
